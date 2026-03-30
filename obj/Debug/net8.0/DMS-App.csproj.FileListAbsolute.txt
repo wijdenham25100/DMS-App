@@ -28,3 +28,4 @@
 /home/smwiham1/DMS-App/obj/Debug/net8.0/DMS-App.pdb
 /home/smwiham1/DMS-App/obj/Debug/net8.0/DMS-App.genruntimeconfig.cache
 /home/smwiham1/DMS-App/obj/Debug/net8.0/ref/DMS-App.dll
+/home/smwiham1/DMS-App/obj/Debug/net8.0/DMS-App.sourcelink.json

@@ -9,44 +9,142 @@
 <head>
     <title>DMS-Dashboard</title>
     <style>
-        body { font-family: Segoe UI; background: #1a1d23; color: #e8eaf0; padding: 20px; }
-        h1 { color: #0078d4; }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th { background: #22262f; padding: 10px; text-align: left; color: #8892a4; }
-        td { padding: 10px; border-bottom: 1px solid #353b47; }
-        tr:hover td { background: #2a2f3a; }
-        .badge { padding: 3px 10px; border-radius: 12px; font-size: 12px; }
-        .Freigegeben { background: rgba(76,175,80,0.2); color: #4caf50; }
-        .Entwurf { background: rgba(255,152,0,0.2); color: #ff9800; }
-        .badge-btn { background: #0078d4; color: white; border: none; padding: 5px 12px; border-radius: 4px; cursor: pointer; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: Segoe UI; background:#1a1d23; color:#e8eaf0; padding:30px; }
+        h1 { color:#0078d4; font-size:24px; margin-bottom:5px; }
+        .subtitle { color:#8892a4; margin-bottom:25px; font-size:13px; }
+
+        /* FORMULAR */
+        .form-box {
+            background:#22262f; border:1px solid #353b47;
+            border-radius:8px; padding:20px; margin-bottom:25px;
+        }
+        .form-box h2 { font-size:14px; color:#8892a4; margin-bottom:15px; text-transform:uppercase; letter-spacing:1px; }
+        .form-row { display:flex; gap:10px; flex-wrap:wrap; }
+        .form-row input, .form-row select {
+            flex:1; min-width:150px; padding:8px 12px;
+            background:#2a2f3a; border:1px solid #353b47;
+            border-radius:4px; color:#e8eaf0; font-size:13px; outline:none;
+        }
+        .form-row input:focus, .form-row select:focus { border-color:#0078d4; }
+        .btn { padding:8px 16px; border:none; border-radius:4px; cursor:pointer; font-size:13px; }
+        .btn-primary { background:#0078d4; color:white; }
+        .btn-primary:hover { background:#006cbf; }
+        .btn-danger { background:rgba(244,67,54,0.15); color:#f44336; border:1px solid rgba(244,67,54,0.3); }
+        .btn-danger:hover { background:rgba(244,67,54,0.25); }
+        .btn-status { background:rgba(0,120,212,0.15); color:#4fc3f7; border:1px solid rgba(0,120,212,0.3); }
+        .btn-status:hover { background:rgba(0,120,212,0.25); }
+
+        /* TABELLE */
+        .table-box { background:#22262f; border:1px solid #353b47; border-radius:8px; overflow:hidden; }
+        .table-header { padding:15px 20px; border-bottom:1px solid #353b47; display:flex; justify-content:space-between; align-items:center; }
+        .table-header h2 { font-size:14px; color:#8892a4; text-transform:uppercase; letter-spacing:1px; }
+        .doc-count { background:#2a2f3a; padding:3px 10px; border-radius:12px; font-size:12px; color:#8892a4; }
+        table { width:100%; border-collapse:collapse; }
+        th { padding:10px 16px; text-align:left; font-size:11px; font-weight:600; color:#8892a4; text-transform:uppercase; letter-spacing:0.5px; border-bottom:1px solid #353b47; }
+        td { padding:11px 16px; border-bottom:1px solid rgba(53,59,71,0.5); font-size:13px; }
+        tr:hover td { background:rgba(255,255,255,0.02); }
+        .actions { display:flex; gap:6px; }
+
+        /* BADGES */
+        .badge { padding:3px 10px; border-radius:12px; font-size:11px; font-weight:600; }
+        .Freigegeben { background:rgba(76,175,80,0.15); color:#4caf50; }
+        .Entwurf { background:rgba(255,152,0,0.15); color:#ff9800; }
+        .Pruefung { background:rgba(0,120,212,0.15); color:#4fc3f7; }
+
+        /* STATS */
+        .stats { display:flex; gap:15px; margin-bottom:25px; }
+        .stat-card { background:#22262f; border:1px solid #353b47; border-radius:8px; padding:15px 20px; flex:1; }
+        .stat-num { font-size:28px; font-weight:700; color:#0078d4; }
+        .stat-label { font-size:12px; color:#8892a4; margin-top:3px; }
     </style>
 </head>
 <body>
-    <h1>📁 DMS-Dashboard</h1>
-    <p style="color:#8892a4">ASP.NET Core Web App | Essener Büro</p>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Dokumentname</th>
-                <th>Typ</th>
-                <th>Projekt</th>
-                <th>Status</th>
-                <th>Datum</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var doc in Model.Dokumente)
-            {
+    <h1>📁 DMS-Dashboard</h1>
+    <p class="subtitle">ASP.NET Core Web App · Essener Büro · @DateTime.Now.ToString("dd.MM.yyyy")</p>
+
+    <!-- STATISTIKEN -->
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-num">@Model.Dokumente.Count</div>
+            <div class="stat-label">Dokumente gesamt</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num" style="color:#4caf50">@Model.Dokumente.Count(d => d.Status == "Freigegeben")</div>
+            <div class="stat-label">Freigegeben</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num" style="color:#ff9800">@Model.Dokumente.Count(d => d.Status == "Entwurf")</div>
+            <div class="stat-label">Entwurf</div>
+        </div>
+    </div>
+
+    <!-- FORMULAR -->
+    <div class="form-box">
+        <h2>➕ Neues Dokument hinzufügen</h2>
+        <form method="post" asp-page-handler="Hinzufuegen">
+            <div class="form-row">
+                <input name="name" placeholder="Dokumentname *" required />
+                <select name="typ">
+                    <option>PDF</option>
+                    <option>DOCX</option>
+                    <option>XLSX</option>
+                    <option>DWG</option>
+                </select>
+                <select name="projekt">
+                    <option>Projekt Alpha</option>
+                    <option>Projekt Beta</option>
+                    <option>Infrastruktur</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Speichern</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- TABELLE -->
+    <div class="table-box">
+        <div class="table-header">
+            <h2>📄 Dokumentenliste</h2>
+            <span class="doc-count">@Model.Dokumente.Count Einträge</span>
+        </div>
+        <table>
+            <thead>
                 <tr>
-                    <td>@doc.Name</td>
-                    <td>@doc.Typ</td>
-                    <td>@doc.Projekt</td>
-                    <td><span class="badge @doc.Status">@doc.Status</span></td>
-                    <td>@doc.Datum.ToShortDateString()</td>
+                    <th>Name</th>
+                    <th>Typ</th>
+                    <th>Projekt</th>
+                    <th>Status</th>
+                    <th>Datum</th>
+                    <th>Aktionen</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach (var doc in Model.Dokumente)
+                {
+                    <tr>
+                        <td>@doc.Name</td>
+                        <td>@doc.Typ</td>
+                        <td>@doc.Projekt</td>
+                        <td><span class="badge @doc.Status">@doc.Status</span></td>
+                        <td>@doc.Datum.ToString("dd.MM.yyyy")</td>
+                        <td>
+                            <div class="actions">
+                                <form method="post" asp-page-handler="StatusAendern">
+                                    <input type="hidden" name="id" value="@doc.Id" />
+                                    <button type="submit" class="btn btn-status">🔄 Status</button>
+                                </form>
+                                <form method="post" asp-page-handler="Loeschen">
+                                    <input type="hidden" name="id" value="@doc.Id" />
+                                    <button type="submit" class="btn btn-danger">🗑️ Löschen</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
 </body>
 </html>

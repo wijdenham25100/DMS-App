@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DMS-App")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f676edc5c5bd05fc2f1a4b502954ca88a7d1780d")]
 [assembly: System.Reflection.AssemblyProductAttribute("DMS-App")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DMS-App")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
