@@ -1,0 +1,52 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "DMS-Dashboard";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DMS-Dashboard</title>
+    <style>
+        body { font-family: Segoe UI; background: #1a1d23; color: #e8eaf0; padding: 20px; }
+        h1 { color: #0078d4; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background: #22262f; padding: 10px; text-align: left; color: #8892a4; }
+        td { padding: 10px; border-bottom: 1px solid #353b47; }
+        tr:hover td { background: #2a2f3a; }
+        .badge { padding: 3px 10px; border-radius: 12px; font-size: 12px; }
+        .Freigegeben { background: rgba(76,175,80,0.2); color: #4caf50; }
+        .Entwurf { background: rgba(255,152,0,0.2); color: #ff9800; }
+        .badge-btn { background: #0078d4; color: white; border: none; padding: 5px 12px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>📁 DMS-Dashboard</h1>
+    <p style="color:#8892a4">ASP.NET Core Web App | Essener Büro</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Dokumentname</th>
+                <th>Typ</th>
+                <th>Projekt</th>
+                <th>Status</th>
+                <th>Datum</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var doc in Model.Dokumente)
+            {
+                <tr>
+                    <td>@doc.Name</td>
+                    <td>@doc.Typ</td>
+                    <td>@doc.Projekt</td>
+                    <td><span class="badge @doc.Status">@doc.Status</span></td>
+                    <td>@doc.Datum.ToShortDateString()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>
